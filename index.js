@@ -4,6 +4,17 @@ const express = require('express');
 // import express from 'express'; both 1st ans second line are same but 1st is common js and 2nd is es6 module syntax
 const app = express();
 const port = 4000;
+const github={
+  "name": "Prince Raj",
+  "email": "michael723183@gmail.com",
+  "age": 22,
+  "isStudent": true,
+  "skills": ["JavaScript", "Node.js", "Express"],
+  "address": {
+    "city": "Delhi",
+    "country": "India"
+  }
+}
 
 app.get('/', (req, res) => {
   res.send('Hello World!');
@@ -12,13 +23,16 @@ app.get('/', (req, res) => {
 app.get('/twitter',(req,res)=>{
     res.send('welcome to the world of twitter')
 })
-
+ 
 app.get('/login',(req,res)=>{
     res.send('<h1>please login here </h1>');
 })
 
 app.get('/youtube',(req,res)=>{
     res.send('<h1>welcome to youtube</h1>')
+})
+app.get('/github',(req,res)=>{
+    res.json(github);
 })
 app.listen(process.env.PORT, () => {
   console.log(`Example app listening at http://localhost:${port}`);
